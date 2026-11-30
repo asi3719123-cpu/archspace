@@ -143,7 +143,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>제안서 PDF</span>
+              <span>예산 제안서</span>
             </button>
           </div>
         </div>
@@ -223,7 +223,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
 
                 <a
                   href={ASSETS.proposalPdf}
-                  download="ARCHIVIEW_합천호반로_전원주택_제안서.pdf"
+                  download="합천_전원주택_예산_제안서.pdf"
                   className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border border-[#C9C1B2] text-[#1F1E1C] hover:bg-[#18221B] hover:text-[#F4F1EA] hover:border-[#18221B] transition-colors whitespace-nowrap ml-1"
                 >
                   <Download className="w-3 h-3" />
@@ -756,11 +756,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
           <div className="bg-white border border-[#D4CDC0] overflow-hidden">
             <div className="px-5 py-3 bg-[#ECE8DF] border-b border-[#DDD8CE] flex items-center justify-between">
               <span className="text-xs font-medium text-[#1F1E1C]">
-                호수가 보이는 프리미엄 전원주택 제안 — PDF 원본
+                예산 제안서 — PDF 원본
               </span>
               <a
                 href={ASSETS.proposalPdf}
-                download="ARCHIVIEW_합천호반로_전원주택_제안서.pdf"
+                download="합천_전원주택_예산_제안서.pdf"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1F1E1C] text-[#F4F1EA] text-[11px] tracking-[0.12em] hover:bg-[#383530] transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
@@ -770,7 +770,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({ onSelectProj
             <div className="h-[620px] w-full bg-[#2A2825]">
               <iframe
                 src={ASSETS.proposalPdf}
-                title="호수가 보이는 프리미엄 전원주택 제안 PDF"
+                title="예산 제안서 PDF"
                 className="w-full h-full"
               />
             </div>

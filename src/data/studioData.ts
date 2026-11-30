@@ -61,7 +61,7 @@ export const ASSETS = {
   pptMainSlide: '/assets/aistudio/image_b2fe19a0.png',
   portfolioPdf: '/assets/aistudio/__________19a358c6.pdf',
   aboutBrochurePdf: '/assets/aistudio/_________________2698e581.pdf',
-  proposalPdf: '/assets/aistudio/_________________20ddeef4.pdf',
+  proposalPdf: '/assets/aistudio/hapcheon-budget-proposal.pdf',
   proposal360Video: '/assets/aistudio/360________0da376b6_4a1aabfe.mp4',
   videoFile: '/assets/aistudio/_____0b61a7f2.mp4',
   heroCaptureSite: '/assets/captures/hero_01_site.jpg',
