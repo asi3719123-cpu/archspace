@@ -22,15 +22,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
   const [brochurePage, setBrochurePage] = useState<1 | 2 | 3>(1);
   const [viewMode, setViewMode] = useState<'pages' | 'pdf'>('pages');
   const [autoFlip, setAutoFlip] = useState(true);
-  const [isBrochureHovered, setIsBrochureHovered] = useState(false);
+  const [isFullPagePlayback, setIsFullPagePlayback] = useState(false);
 
   useEffect(() => {
-    if (!expanded || viewMode !== 'pages' || !autoFlip || isBrochureHovered) return;
-    const timer = window.setInterval(() => {
-      setBrochurePage((prev) => (prev === 3 ? 1 : ((prev + 1) as 1 | 2 | 3)));
+    if (!expanded || viewMode !== 'pages' || !autoFlip) return;
+    const timer = window.setTimeout(() => {
+      setAutoFlip(false);
+      setIsFullPagePlayback(false);
     }, 3800);
-    return () => window.clearInterval(timer);
-  }, [expanded, viewMode, autoFlip, isBrochureHovered, brochurePage]);
+    return () => window.clearTimeout(timer);
+  }, [expanded, viewMode, autoFlip]);
 
   const handleToggle = () => {
     setExpanded((prev) => {
@@ -39,6 +40,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
         setBrochurePage(1);
         setViewMode('pages');
         setAutoFlip(true);
+        setIsFullPagePlayback(true);
       }
       return next;
     });
@@ -167,16 +169,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
               ) : (
                 <motion.div
                   key="about-brochure"
+                  role={isFullPagePlayback ? 'dialog' : undefined}
+                  aria-modal={isFullPagePlayback ? true : undefined}
+                  aria-label={isFullPagePlayback ? '브로슈어 전체 페이지 자동 재생' : undefined}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  onMouseEnter={() => setIsBrochureHovered(true)}
-                  onMouseLeave={() => setIsBrochureHovered(false)}
-                  className="bg-white border border-[#D4CDC0] shadow-[0_18px_45px_rgba(31,30,28,0.1)] overflow-hidden"
+                  className={`bg-white border border-[#D4CDC0] shadow-[0_18px_45px_rgba(31,30,28,0.1)] overflow-hidden ${
+                    isFullPagePlayback
+                      ? 'fixed inset-0 z-[100] flex flex-col border-0 shadow-none'
+                      : ''
+                  }`}
                 >
                   {/* Brochure Viewer Toolbar */}
-                  <div className="px-4 py-2.5 bg-[#ECE8DF] border-b border-[#DDD8CE] flex flex-wrap items-center justify-between gap-2">
+                  <div className="px-4 py-2.5 bg-[#ECE8DF] border-b border-[#DDD8CE] flex flex-wrap items-center justify-between gap-2 shrink-0">
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -192,7 +199,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setViewMode('pdf')}
+                        onClick={() => {
+                          setViewMode('pdf');
+                          setAutoFlip(false);
+                          setIsFullPagePlayback(false);
+                        }}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
                           viewMode === 'pdf'
                             ? 'bg-[#1F1E1C] text-[#F4F1EA]'
@@ -208,18 +219,23 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
                       <div className="flex items-center gap-1.5 text-[11px] tabular-nums">
                         <button
                           type="button"
-                          onClick={() => setAutoFlip((prev) => !prev)}
+                          aria-pressed={autoFlip}
+                          onClick={() => {
+                            const shouldPlay = !autoFlip;
+                            setAutoFlip(shouldPlay);
+                            setIsFullPagePlayback(shouldPlay);
+                          }}
                           className="inline-flex items-center gap-1 px-2 py-1 border border-[#C9C1B2] text-[#4E4B45] hover:bg-[#1F1E1C] hover:text-[#F4F1EA] hover:border-[#1F1E1C] transition-colors cursor-pointer mr-1"
                         >
-                          {autoFlip && !isBrochureHovered ? (
+                          {autoFlip ? (
                             <>
                               <Pause className="w-3 h-3" />
-                              <span>AUTO</span>
+                              <span>재생 종료</span>
                             </>
                           ) : (
                             <>
                               <Play className="w-3 h-3" />
-                              <span>{isBrochureHovered && autoFlip ? 'PAUSED' : 'MANUAL'}</span>
+                              <span>재생 시작</span>
                             </>
                           )}
                         </button>
@@ -257,11 +273,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
                         <div key={p} className="relative overflow-hidden bg-[#E5DFD3]">
                           {brochurePage === p && (
                             <motion.div
-                              key={`prog-${p}-${autoFlip && !isBrochureHovered ? 'run' : 'stop'}`}
+                              key={`prog-${p}-${autoFlip ? 'run' : 'stop'}`}
                               initial={{ scaleX: 0 }}
-                              animate={{ scaleX: autoFlip && !isBrochureHovered ? 1 : 1 }}
+                              animate={{ scaleX: autoFlip ? 1 : 0 }}
                               transition={{
-                                duration: autoFlip && !isBrochureHovered ? 3.8 : 0.25,
+                                duration: autoFlip ? 3.8 : 0.25,
                                 ease: 'linear',
                               }}
                               style={{ transformOrigin: 'left center' }}
@@ -283,7 +299,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenImage }) => {
                       />
                     </div>
                   ) : (
-                    <div className="p-5 sm:p-6 min-h-[430px] flex flex-col justify-between bg-white text-[#1F1E1C]">
+                    <div
+                      className={`flex flex-col justify-between bg-white text-[#1F1E1C] ${
+                        isFullPagePlayback
+                          ? 'flex-1 min-h-0 overflow-y-auto p-6 sm:p-8 lg:p-10'
+                          : 'p-5 sm:p-6 min-h-[430px]'
+                      }`}
+                    >
                       <AnimatePresence mode="wait">
                         {brochurePage === 1 && (
                           <motion.div
