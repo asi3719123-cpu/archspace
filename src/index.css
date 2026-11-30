@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --archi-canvas: #F4F1EA;
+    --archi-surface: #ECE8DF;
+    --archi-ink: #1F1E1C;
+    --archi-muted: #6E6A63;
+    --archi-hairline: #DDD8CE;
+    --archi-accent: #2C2A27;
+    --archi-bronze: #8C7A63;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--archi-canvas);
+    color: var(--archi-ink);
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+}
+
+.font-serif-kr {
+  font-family: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Architectural Button Hover Effects */
+.archi-btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archi-btn-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archi-btn-sweep--dark::before {
+  background-color: #1F1E1C;
+}
+
+.archi-btn-sweep--light::before {
+  background-color: #F4F1EA;
+}
+
+.archi-btn-sweep:hover::before,
+.archi-btn-sweep:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.archi-btn-sweep:hover {
+  transform: translateY(-1px);
+}
+
+.archi-btn-sweep:active {
+  transform: translateY(0);
+}
+
+/* Editorial Underline Link Hover */
+.archi-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.archi-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  opacity: 0.6;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archi-link-underline:hover::after,
+.archi-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archi-btn-sweep,
+  .archi-btn-sweep::before,
+  .archi-link-underline::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ARCHI:VIEW — 건축 시각화 & 디지털 경험 스튜디오",
+  "description": "공간을 만들고, 경험을 디자인하다. 건축 브로슈어, 홍보 프레젠테이션, 영상 콘텐츠 및 3D 웹 뷰어 포트폴리오.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
